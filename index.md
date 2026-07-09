@@ -2,7 +2,7 @@
 
 **Status:** Draft
 **Date:** 2026-07-08
-**Author:** Kevin Nielsen, Casement Protocol (contact: kn.personal+did-casement@gmail.com)
+**Author:** Kevin Nielsen, Casement Protocol (contact: contact@casementprotocol.com)
 **Latest version:** https://casement-protocol.github.io/did-method-casement/
 
 ## 1. Introduction
@@ -66,6 +66,7 @@ Examples:
 did:casement:issuer:idaho-dmv
 did:casement:node:casement-mvp-node-1
 ```
+A name MUST be unique within its namespace; the Governance Body, as the sole writer of the registry, enforces uniqueness at Create time and MUST NOT reassign a deactivated name to a different subject.
 
 ## 5. DID Documents
 
@@ -174,6 +175,8 @@ never a warn-and-continue. A resolver that cannot verify MUST NOT resolve.
 attestation signatures in v1. Algorithm agility, if introduced, requires a
 new registry schema version.
 
+**Attack-surface summary.** Registry artifacts are public documents; eavesdropping yields nothing non-public, and confidentiality is not a goal of resolution. Insertion, modification, and man-in-the-middle are defeated by RSK signature verification over canonical bytes; deletion or withholding of artifacts produces fail-closed non-resolution rather than acceptance of substitutes; replay of superseded artifacts is prevented by epoch monotonicity (§6.2–6.3). The static-document profile exposes no resolution endpoint to deny service against or use for amplification; deployments using the fetched-registry profile inherit their distribution channel's availability properties and SHOULD mirror artifacts. Loss of an institutional key is remedied by governance rotation (§6.3); loss of the RSK is a catastrophic-recovery scenario governed by the Governance Body's custody procedures, out of scope here.
+
 ## 8. Privacy Considerations
 
 **No personal data in the registry.** The verifiable data registry
@@ -194,6 +197,8 @@ the full registry rather than per-DID lookups for the same reason.
 **Issuer visibility.** Issuer DIDs appear in cleartext in protocol messages
 where verifiers must check issuer signatures; the protocol's proofs are
 payload-hiding, not issuer-hiding, and this method makes no contrary claim.
+
+**RFC 6973 summary.** Surveillance and correlation of Holders are structurally prevented as described above; enumeration of institutions is by design — the registry is a public roster. Compromise of stored registry data discloses only public institutional keys. The method generates no unsolicited traffic; misattribution is prevented by signature verification; secondary-use and disclosure concerns are limited to already-public institutional data. Exclusion — who is admitted to the registry — is a Governance Body accountability question, situated at the governance layer rather than the resolver layer.
 
 ## 9. Reference Implementation
 
