@@ -2,7 +2,7 @@
 
 **Status:** Draft
 **Date:** 2026-07-08
-**Author:** Kevin Nielsen, Casement Protocol (contact: <EMAIL>)
+**Author:** Kevin Nielsen, Casement Protocol (contact: kn.personal+did-casement@gmail.com)
 **Latest version:** https://casement-protocol.github.io/did-method-casement/
 
 ## 1. Introduction
